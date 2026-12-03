@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta property="og:title" content="Destak · Fluxo de agendamento">
+<meta property="og:description" content="Como o cliente marca, escolhe a hora e é contactado automaticamente">
+<meta property="og:type" content="website">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; media-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fluxo de agendamento | Agência de Market</title>
+<meta name="description" content="Veja como funciona a marcação automática: WhatsApp, agenda e contacto à hora combinada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#F4F1E8;--coral:#FF6B4A;--blue:#3B6BFF;--yellow:#FFC93C;--mint:#2ED3A0;--purple:#8B5CF6;--ink:#1b1b1b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.55}
+h1,h2,h3,.btn{font-family:Fredoka,Poppins,sans-serif}
+section{padding:64px 20px;position:relative}
+.wrap{max-width:1100px;margin:auto}
+h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.05;text-shadow:4px 4px 0 var(--yellow);text-align:center}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);text-align:center;margin-bottom:12px}
+.sub2{text-align:center;margin-bottom:36px;opacity:.75}
+.hero{text-align:center;padding-top:80px;background:linear-gradient(120deg,#FFE3DC,#DDE6FF,#FFF1C2,#D5F7EB);background-size:300% 300%;animation:bg 12s ease infinite}
+@keyframes bg{50%{background-position:100% 50%}}
+.hero .sub{display:inline-block;margin:18px 0;font-size:clamp(1.05rem,3vw,1.5rem);font-weight:700;background:var(--ink);color:#fff;padding:8px 20px;border-radius:40px;transform:rotate(-2deg)}
+.hero p{max-width:560px;margin:0 auto 26px}
+.btn{display:inline-block;background:#25D366;color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem;padding:14px 30px;border-radius:50px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .2s}
+.btn:hover{transform:translate(-2px,-4px) scale(1.05)}
+.btn.big{font-size:1.5rem;padding:18px 40px}
+.board{margin-top:24px;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:12px;box-shadow:6px 6px 0 var(--ink)}
+.board svg{width:100%;height:auto}
+.o{stroke:#111;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.node{fill:#fff}
+.node text{font-family:Fredoka,sans-serif;font-weight:700;font-size:17px;fill:#1b1b1b}
+.node small{font-family:Inter,sans-serif;font-size:12.5px;fill:#333}
+.arr{fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 9s infinite}
+.arr.d2{animation-delay:1.5s}.arr.d3{animation-delay:3s}.arr.d4{animation-delay:4.5s}.arr.d5{animation-delay:6s}
+@keyframes draw{0%{stroke-dashoffset:1}12%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop 9s infinite;opacity:0}
+.pop.d2{animation-delay:1.5s}.pop.d3{animation-delay:3s}.pop.d4{animation-delay:4.5s}.pop.d5{animation-delay:6s}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}8%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{border:3px solid var(--ink);border-radius:20px;padding:22px;box-shadow:4px 4px 0 var(--ink);transition:transform .25s}
+.card:hover{transform:translateY(-8px) rotate(-1deg)}
+.card h3{margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;counter-reset:s}
+.step{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:22px;counter-increment:s}
+.step:before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--purple);color:#fff;font:700 1.3rem Fredoka;margin-bottom:10px}
+.final{text-align:center;background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff}
+.final h2{color:#fff}
+.final .sub2{color:#fff;opacity:.9}
+.nav{text-align:center;padding:18px;font-weight:700}
+.nav a{color:var(--ink)}
+footer{text-align:center;padding:24px;font-size:.9rem}
+.rv{opacity:0;transform:translateY(30px);transition:all .8s}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.pop{opacity:1}.arr{stroke-dashoffset:0}}
+</style>
+<script>
+/* ===== CONFIGURAÇÃO EDITÁVEL DO WHATSAPP (igual à página principal) ===== */
+const WHATSAPP = {
+  numero: "351923176670",
+  mensagem: "Olá! Gostava de marcar um horário.",
+  texto: "💬 Marcar pelo WhatsApp"
+};
+</script>
+</head>
+<body>
+
+<section class="hero">
+  <h1>Marque, escolha a hora e nós ligamos</h1>
+  <div class="sub">Fluxo de agendamento automático</div>
+  <p>Escreva-nos pelo WhatsApp, escolha o dia e a hora e indique o melhor número para ser contactado. Tudo fica marcado na agenda.</p>
+  <a class="btn wa" href="#"></a>
+</section>
+
+<section><div class="wrap">
+  <h2>Como funciona</h2>
+  <p class="sub2">Do primeiro contacto à chamada, sem esperar por ninguém.</p>
+  <div class="board rv">
+    <svg viewBox="0 0 900 380" font-family="Fredoka" role="img" aria-label="Fluxo: cliente escreve no WhatsApp, o assistente mostra horários, o cliente escolhe, a marcação vai para a agenda, há confirmação no WhatsApp e à hora marcada há contacto">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" fill="#111"/>
+        </marker>
+      </defs>
+
+      <!-- linhas (desenham-se em sequência) -->
+      <path class="arr" pathLength="1" marker-end="url(#ah)" d="M222 84H346"/>
+      <path class="arr d2" pathLength="1" marker-end="url(#ah)" d="M552 84H676"/>
+      <path class="arr d3" pathLength="1" marker-end="url(#ah)" d="M778 136V236"/>
+      <path class="arr d4" pathLength="1" marker-end="url(#ah)" d="M676 286H552"/>
+      <path class="arr d5" pathLength="1" marker-end="url(#ah)" d="M346 286H222"/>
+
+      <!-- 1 -->
+      <g class="pop">
+        <rect class="o node" x="20" y="44" width="200" height="82" rx="16" fill="#FFE3DC"/>
+        <text x="120" y="76" text-anchor="middle">1. Cliente</text>
+        <text x="120" y="102" text-anchor="middle" font-family="Inter" font-size="13">escreve no WhatsApp</text>
+      </g>
+      <!-- 2 -->
+      <g class="pop d2">
+        <rect class="o node" x="350" y="44" width="200" height="82" rx="16" fill="#DDE6FF"/>
+        <text x="450" y="76" text-anchor="middle">2. Assistente</text>
+        <text x="450" y="102" text-anchor="middle" font-family="Inter" font-size="13">mostra dias e horas livres</text>
+      </g>
+      <!-- 3 -->
+      <g class="pop d3">
+        <rect class="o node" x="680" y="44" width="200" height="82" rx="16" fill="#FFF1C2"/>
+        <text x="780" y="76" text-anchor="middle">3. Cliente escolhe</text>
+        <text x="780" y="102" text-anchor="middle" font-family="Inter" font-size="13">dia, hora e telefone</text>
+      </g>
+      <!-- 4 -->
+      <g class="pop d4">
+        <rect class="o node" x="680" y="236" width="200" height="100" rx="16" fill="#D5F7EB"/>
+        <text x="780" y="268" text-anchor="middle">4. Agenda</text>
+        <text x="780" y="294" text-anchor="middle" font-family="Inter" font-size="13">marcação guardada</text>
+        <text x="780" y="314" text-anchor="middle" font-family="Inter" font-size="13">no Google Agenda</text>
+      </g>
+      <!-- 5 -->
+      <g class="pop d5">
+        <rect class="o node" x="350" y="236" width="200" height="100" rx="16" fill="#EFE9FF"/>
+        <text x="450" y="268" text-anchor="middle">5. Confirmação</text>
+        <text x="450" y="294" text-anchor="middle" font-family="Inter" font-size="13">mensagem no WhatsApp</text>
+        <text x="450" y="314" text-anchor="middle" font-family="Inter" font-size="13">com o resumo</text>
+      </g>
+      <!-- 6 -->
+      <g class="pop d5">
+        <rect class="o node" x="20" y="236" width="200" height="100" rx="16" fill="#FFE3DC"/>
+        <text x="120" y="268" text-anchor="middle">6. À hora marcada</text>
+        <text x="120" y="294" text-anchor="middle" font-family="Inter" font-size="13">nós contactamos</text>
+        <text x="120" y="314" text-anchor="middle" font-family="Inter" font-size="13">por telefone ou WhatsApp</text>
+      </g>
+
+      <text x="450" y="370" text-anchor="middle" font-family="Inter" font-size="14" fill="#333">Pode também remarcar ou cancelar, escrevendo-nos a qualquer altura.</text>
+    </svg>
+  </div>
+</div></section>
+
+<section style="background:#fff8e6"><div class="wrap">
+  <h2>O que acontece em cada passo</h2>
+  <p class="sub2">Simples para quem marca, organizado para quem atende.</p>
+  <div class="steps rv">
+    <div class="step"><h3>Escreve</h3>Envia uma mensagem a dizer que quer marcar. Resposta imediata, a qualquer hora.</div>
+    <div class="step"><h3>Escolhe</h3>Vê os horários livres e escolhe o que lhe convém.</div>
+    <div class="step"><h3>Confirma</h3>Recebe a confirmação com o dia, a hora e o contacto que indicou.</div>
+    <div class="step"><h3>É contactado</h3>Na hora combinada, é contactado pelo telefone ou pelo WhatsApp.</div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>O que fica garantido</h2><br>
+  <div class="cards rv">
+    <div class="card" style="background:#FFE3DC"><div style="font-size:2rem">⚡</div><h3>Resposta rápida</h3>Ninguém fica à espera de uma resposta que nunca chega.</div>
+    <div class="card" style="background:#DDE6FF"><div style="font-size:2rem">🗓️</div><h3>Agenda sempre certa</h3>Os horários ocupados não podem ser marcados duas vezes.</div>
+    <div class="card" style="background:#FFF1C2"><div style="font-size:2rem">📞</div><h3>Contacto à hora certa</h3>A chamada ou a mensagem acontece no horário escolhido.</div>
+    <div class="card" style="background:#D5F7EB"><div style="font-size:2rem">🔒</div><h3>Dados protegidos</h3>Usamos os seus dados apenas para marcar e contactar. Pode pedir a remoção a qualquer momento.</div>
+  </div>
+</div></section>
+
+<section class="final">
+  <h2>Quer ver isto a funcionar?</h2>
+  <p class="sub2">Escreva-nos agora e marque o seu horário.</p>
+  <a class="btn big wa" href="#"></a>
+</section>
+
+<div class="nav"><a href="index.html">← Voltar à página principal</a></div>
+<footer>© 2026 Agência de Market · Criação e Gestão de Redes Sociais</footer>
+
+<script>
+document.querySelectorAll('.wa').forEach(a=>{a.href=`https://wa.me/${WHATSAPP.numero}?text=${encodeURIComponent(WHATSAPP.mensagem)}`;a.target='_blank';a.rel='noopener';a.textContent=WHATSAPP.texto});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
