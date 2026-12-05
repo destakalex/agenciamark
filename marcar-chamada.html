@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Marcar chamada de retorno | Agência de Market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF6D8;--coral:#FF6B4A;--blue:#3B6BFF;--yellow:#FFC93C;--mint:#2ED3A0;--purple:#8B5CF6;--ink:#1b1b1b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:32px 18px;overflow-x:hidden}
+.wrap{text-align:center;max-width:720px;width:100%}
+.brand{font:700 clamp(1.6rem,6vw,2.4rem) Fredoka,sans-serif;letter-spacing:.35em;display:flex;justify-content:center;gap:.1em;margin:0 0 6px}
+.brand span{display:inline-block;text-shadow:3px 3px 0 var(--ink);animation:bob 2.4s ease-in-out infinite}
+.brand span:nth-child(1){color:var(--coral)}
+.brand span:nth-child(2){color:var(--blue);animation-delay:.15s}
+.brand span:nth-child(3){color:var(--purple);animation-delay:.3s}
+.brand span:nth-child(4){color:var(--mint);animation-delay:.45s}
+.brand span:nth-child(5){color:var(--coral);animation-delay:.6s}
+.brand span:nth-child(6){color:var(--blue);animation-delay:.75s}
+h1{font:700 clamp(2.4rem,9vw,4.6rem)/1.05 Fredoka,sans-serif;margin:0;color:var(--ink);text-shadow:4px 4px 0 var(--yellow);animation:pop .8s ease-out both}
+.sub{display:inline-block;margin:22px 0 14px;font:700 clamp(1.1rem,3.5vw,1.5rem) Fredoka,sans-serif;background:var(--ink);color:#fff;padding:8px 22px;border-radius:40px;transform:rotate(-2deg);animation:wobble 4s ease-in-out infinite}
+.msg{font-size:1.05rem;margin:0 auto 28px;max-width:560px}
+.btn{display:inline-block;background:var(--mint);color:var(--ink);text-decoration:none;font:700 1.3rem Fredoka,sans-serif;padding:16px 34px;border-radius:50px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .2s;animation:pulse 2s infinite}
+.btn:hover{transform:translate(-2px,-2px) scale(1.03)}
+.blob{position:fixed;border-radius:50%;opacity:.45;z-index:-1;animation:float 9s ease-in-out infinite}
+.b1{width:320px;height:320px;background:var(--coral);top:-80px;left:-80px}
+.b2{width:280px;height:280px;background:var(--blue);bottom:-70px;right:-70px;animation-delay:-4s}
+.b3{width:240px;height:240px;background:var(--mint);top:45%;left:60%;animation-delay:-7s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes wobble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes pulse{0%{box-shadow:5px 5px 0 var(--ink),0 0 0 0 #2ED3A099}70%{box-shadow:5px 5px 0 var(--ink),0 0 0 20px #2ED3A000}100%{box-shadow:5px 5px 0 var(--ink),0 0 0 0 #2ED3A000}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-24px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+<main class="wrap">
+  <p class="brand" aria-label="Destak">
+    <span>D</span><span>E</span><span>S</span><span>T</span><span>A</span><span>K</span>
+  </p>
+  <h1>Agência de Market</h1>
+  <div class="sub">Chamada de retorno</div>
+  <p class="msg">Escolhe o melhor horário para uma chamada de retorno. Se puderes, indica também um horário alternativo no formulário, para explicarmos melhor o que pretendes.</p>
+  <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2Aw2gvAAWINtyKaHtbKvdfChtP1bVhIVggwasjKVVdmZhi-HMCFUHgCJQteGAvXn8cq6BeOnZq">Escolher horário</a>
+</main>
+</body>
+</html>
