@@ -23,8 +23,11 @@ li{margin-bottom:8px}
 .btn{display:inline-block;text-decoration:none;color:#fff;font-weight:700;font-size:1.1rem;padding:14px 26px;border-radius:50px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .btn.wa{background:#25D366}
 .btn.ag{background:var(--blue)}
-.nav{margin-top:40px;font-size:.95rem}
-.nav a{color:var(--ink)}
+.nav{margin-top:40px}
+.nav a{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--ink);font:700 1.25rem Fredoka,sans-serif;text-decoration:none;padding:14px 26px;border-radius:50px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);animation:pulse 1.8s infinite}
+.nav a:hover{transform:translate(-2px,-2px)}
+.nav a:after{content:"👆 Clique";font-size:.95rem;background:var(--ink);color:#fff;padding:4px 10px;border-radius:30px}
+@keyframes pulse{0%{box-shadow:5px 5px 0 var(--ink),0 0 0 0 #FFC93C99}70%{box-shadow:5px 5px 0 var(--ink),0 0 0 18px #FFC93C00}100%{box-shadow:5px 5px 0 var(--ink),0 0 0 0 #FFC93C00}}
 </style>
 </head>
 <body>
@@ -51,7 +54,7 @@ li{margin-bottom:8px}
     <a class="btn ag" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2Aw2gvAAWINtyKaHtbKvdfChtP1bVhIVggwasjKVVdmZhi-HMCFUHgCJQteGAvXn8cq6BeOnZq">Agendar uma call</a>
   </div>
 
-  <p class="nav"><a href="fluxo-agendamento.html">Ver como funciona a marcação</a></p>
+  <p class="nav"><a href="fluxo-agendamento.html">👉 Ver como funciona a marcação</a></p>
 </main>
 </body>
 </html>
