@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'none'; form-action https://formsubmit.co; base-uri 'none'; frame-ancestors 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Páginas de Descoberta | Lia Monteiro</title>
+<meta name="description" content="Livros infantis de Lia Monteiro: colorir, aprender e ler em família.">
+<style>
+:root{--bg:#FFF8EC;--coral:#FF6B4A;--blue:#3B6BFF;--yellow:#FFC93C;--mint:#2ED3A0;--purple:#8B5CF6;--ink:#1f1d2b;--card:#ffffff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{padding:28px 20px 18px;text-align:center;background:linear-gradient(120deg,var(--coral),var(--yellow) 35%,var(--mint) 65%,var(--blue));color:#fff}
+header h1{font-family:Fredoka,Poppins,sans-serif;font-size:clamp(28px,6vw,44px);margin:0 0 6px;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+header p{margin:0 auto;max-width:620px;font-size:16px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:24px;max-width:1180px;margin:0 auto;padding:20px}
+nav.menu{position:sticky;top:16px;align-self:start;background:var(--card);border-radius:18px;padding:18px;box-shadow:0 6px 0 rgba(31,29,43,.08)}
+nav.menu h2{font-family:Fredoka,Poppins,sans-serif;font-size:18px;margin:14px 0 6px;color:var(--purple)}
+nav.menu h2:first-child{margin-top:0}
+nav.menu a{display:block;padding:9px 12px;margin:3px 0;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav.menu a:hover,nav.menu a:focus-visible{background:var(--yellow);outline:none}
+main section{background:var(--card);border-radius:22px;padding:22px;margin-bottom:24px;scroll-margin-top:16px;box-shadow:0 6px 0 rgba(31,29,43,.08)}
+main h2{font-family:Fredoka,Poppins,sans-serif;font-size:clamp(22px,4vw,30px);margin:0 0 6px}
+main h3{font-family:Fredoka,Poppins,sans-serif;font-size:19px;margin:18px 0 8px}
+.sub{color:#5b5870;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.card{background:#fffdf7;border:2px solid #f0e6d2;border-radius:18px;padding:12px;text-align:center}
+.cover{aspect-ratio:2/3;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;margin-bottom:10px;text-align:center;padding:10px}
+.c1{background:var(--coral)}.c2{background:var(--blue)}.c3{background:var(--mint)}.c4{background:var(--purple)}.c5{background:#f5a524}
+.card h4{margin:0 0 4px;font-size:15px}
+.card p{margin:0 0 8px;font-size:13px;color:#5b5870}
+.tag{display:inline-block;background:var(--yellow);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:6px}
+.price{font-weight:800;font-size:16px;color:var(--coral)}
+.btn{display:inline-block;margin-top:6px;padding:9px 14px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;text-decoration:none;opacity:.55}
+.empty{border:2px dashed #d9cfb8;border-radius:18px;padding:22px;text-align:center;color:#5b5870}
+.story{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;border-top:2px dashed #eee3cc;padding-top:14px;margin-top:14px}
+.story .cover{margin:0}
+.story p{margin:0 0 6px}
+form{display:grid;gap:12px;margin-top:10px}
+label{font-weight:700;font-size:14px;display:grid;gap:5px}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:2px solid #e6dcc6;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--yellow);border-color:var(--blue)}
+textarea{min-height:110px;resize:vertical}
+.hint{font-weight:400;font-size:13px;color:#5b5870}
+.submit{padding:13px 18px;border:0;border-radius:99px;background:var(--coral);color:#fff;font-weight:800;font-size:16px;cursor:pointer;justify-self:start}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.note{font-size:13px;color:#5b5870;margin-top:8px}
+footer{text-align:center;color:#5b5870;font-size:13px;padding:10px 20px 30px}
+@media (max-width:760px){
+  .layout{grid-template-columns:1fr;padding:12px}
+  nav.menu{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:12px}
+  nav.menu h2{width:100%;margin:6px 0 0;font-size:15px}
+  nav.menu a{padding:7px 10px;font-size:14px;margin:0}
+  .story{grid-template-columns:1fr}
+  .story .cover{max-width:180px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Páginas de Descoberta</h1>
+  <p>Livros infantis de Lia Monteiro para colorir, aprender e ler em família.</p>
+</header>
+
+<div class="layout">
+
+  <nav class="menu" aria-label="Categorias">
+    <h2>Livros de colorir</h2>
+    <a href="#colorir">Colorir · a partir de 1 ano</a>
+
+    <h2>Histórias</h2>
+    <a href="#historia-2-6">Histórias de 2 a 6 anos</a>
+    <a href="#historia-6-12">Histórias de 6 a 12 anos</a>
+    <a href="#historia-12-17">Histórias de 12 a 17 anos</a>
+
+    <h2>Caligrafia</h2>
+    <a href="#caligrafia-2-6">Caligrafia de 2 a 6 anos</a>
+    <a href="#caligrafia-6-12">Caligrafia de 6 a 12 anos</a>
+    <a href="#caligrafia-12-17">Caligrafia de 12 a 17 anos</a>
+
+    <h2>Apoio</h2>
+    <a href="#doacao">Apoiar o projeto</a>
+    <a href="#opiniao">Deixar opinião</a>
+  </nav>
+
+  <main>
+
+    <section id="colorir" aria-labelledby="t-colorir">
+      <h2 id="t-colorir">Livros de colorir</h2>
+      <p class="sub">Volume I · leitura e atividades a partir de 1 ano. Cada edição: <strong class="price">US$ 5,40</strong> (ou o equivalente na sua moeda).</p>
+      <div class="grid">
+        <article class="card"><div class="cover c1">Capa em breve</div><h4>Inglês</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
+        <article class="card"><div class="cover c2">Capa em breve</div><h4>Espanhol</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
+        <article class="card"><div class="cover c3">Capa em breve</div><h4>Francês</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
+        <article class="card"><div class="cover c4">Capa em breve</div><h4>Português</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
+        <article class="card"><div class="cover c5">Capa em breve</div><h4>Neerlandês</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
+        <article class="card"><div class="cover c1">Capa em breve</div><h4>Russo</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
+        <article class="card"><div class="cover c2">Capa em breve</div><h4>Árabe</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
+        <article class="card"><div class="cover c3">Capa em breve</div><h4>Turco</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
+        <article class="card"><div class="cover c4">Capa em breve</div><h4>Alemão</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
+      </div>
+    </section>
+
+    <section id="historia-2-6" aria-labelledby="t-h26">
+      <h2 id="t-h26">Histórias de 2 a 6 anos</h2>
+      <p class="sub">Maryam e o Pai: uma menina e o pai descobrem o cotidiano de Abu Dhabi. Edições bilíngues em árabe e inglês.</p>
+      <article class="story">
+        <div class="cover c1">Capa em breve</div>
+        <div>
+          <span class="tag">Bilíngue · árabe e inglês</span>
+          <h3>Volume I · Meu Amigo que Trabalha no Mar</h3>
+          <p>Maryam descobre o trabalho do pai e aprende, com leveza, como é um dia no mar.</p>
+          <p class="note">Leitura a partir de 5 anos.</p>
+          <span class="btn" aria-disabled="true">Em breve</span>
+        </div>
+      </article>
+      <article class="story">
+        <div class="cover c2">Capa em breve</div>
+        <div>
+          <span class="tag">Bilíngue · árabe e inglês</span>
+          <h3>Volume II · O Pequeno Caderno de Maryam</h3>
+          <p>Maryam guarda as suas descobertas num caderno e partilha-as com o pai.</p>
+          <p class="note">Leitura a partir de 5 anos.</p>
+          <span class="btn" aria-disabled="true">Em breve</span>
+        </div>
+      </article>
+    </section>
+
+    <section id="historia-6-12" aria-labelledby="t-h612">
+      <h2 id="t-h612">Histórias de 6 a 12 anos</h2>
+      <div class="empty">Em breve novas histórias para esta idade.</div>
+    </section>
+
+    <section id="historia-12-17" aria-labelledby="t-h1217">
+      <h2 id="t-h1217">Histórias de 12 a 17 anos</h2>
+      <div class="empty">Em breve novas histórias para esta idade.</div>
+    </section>
+
+    <section id="caligrafia-2-6" aria-labelledby="t-c26">
+      <h2 id="t-c26">Caligrafia de 2 a 6 anos</h2>
+      <div class="empty">Em breve: traçados, letras e primeiras palavras.</div>
+    </section>
+
+    <section id="caligrafia-6-12" aria-labelledby="t-c612">
+      <h2 id="t-c612">Caligrafia de 6 a 12 anos</h2>
+      <div class="empty">Em breve.</div>
+    </section>
+
+    <section id="caligrafia-12-17" aria-labelledby="t-c1217">
+      <h2 id="t-c1217">Caligrafia de 12 a 17 anos</h2>
+      <div class="empty">Em breve.</div>
+    </section>
+
+    <section id="doacao" aria-labelledby="t-doacao">
+      <h2 id="t-doacao">Apoiar o projeto</h2>
+      <p class="sub">Qualquer valor ajuda a melhorar as Páginas de Descoberta. A doação é opcional e não é cobrada aqui: o pedido chega por e-mail e combinamos a forma de pagamento.</p>
+      <form action="https://formsubmit.co/CONFIRMAR_EMAIL_AQUI" method="POST" autocomplete="off">
+        <input type="hidden" name="_subject" value="Doação · Páginas de Descoberta">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://destakalex.github.io/agenciamark/paginas-descoberta.html#doacao">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Nome (opcional)
+          <input type="text" name="nome" maxlength="80">
+        </label>
+        <label>E-mail para resposta
+          <input type="email" name="email" required maxlength="120">
+        </label>
+        <label>Valor da doação (US$)
+          <input type="number" name="valor_doacao" min="1" max="500" step="0.5" inputmode="decimal">
+        </label>
+        <label>Mensagem (opcional)
+          <textarea name="mensagem_doacao" maxlength="500"></textarea>
+        </label>
+        <button class="submit" type="submit">Enviar doação</button>
+      </form>
+    </section>
+
+    <section id="opiniao" aria-labelledby="t-opiniao">
+      <h2 id="t-opiniao">Deixar opinião</h2>
+      <p class="sub">Diga-nos que tipo de livro gostaria de ver e que ideias tem para novas categorias.</p>
+      <form action="https://formsubmit.co/CONFIRMAR_EMAIL_AQUI" method="POST" autocomplete="off">
+        <input type="hidden" name="_subject" value="Opinião · Páginas de Descoberta">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://destakalex.github.io/agenciamark/paginas-descoberta.html#opiniao">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Tipo de livro
+          <select name="tipo_livro" required>
+            <option value="">Escolha uma opção</option>
+            <option>Livro de colorir</option>
+            <option>História</option>
+            <option>Caligrafia</option>
+            <option>Outro</option>
+          </select>
+        </label>
+        <label>Ideias ou categoria
+          <textarea name="ideias_categoria" maxlength="600" placeholder="Ex.: histórias sobre a natureza para 6 a 12 anos"></textarea>
+        </label>
+        <label>Opinião
+          <textarea name="opiniao" required maxlength="800"></textarea>
+        </label>
+        <label>E-mail (opcional, só se quiser resposta)
+          <input type="email" name="email" maxlength="120">
+        </label>
+        <button class="submit" type="submit">Enviar opinião</button>
+      </form>
+      <p class="note">Não envie dados bancários, cartões nem palavras-passe neste formulário.</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>© Páginas de Descoberta · Lia Monteiro</footer>
+
+</body>
+</html>
