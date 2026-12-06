@@ -1,218 +1,234 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; script-src 'none'; form-action https://formsubmit.co; base-uri 'none'; frame-ancestors 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src https://ipapi.co; form-action https://formsubmit.co; base-uri 'none'; frame-ancestors 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Páginas de Descoberta | Lia Monteiro</title>
-<meta name="description" content="Livros infantis de Lia Monteiro: colorir, aprender e ler em família.">
+<title data-i18n="pageTitle">Páginas de Descoberta | Lia Monteiro</title>
+<meta name="description" content="Children's books by Lia Monteiro: colour, learn and read together.">
 <style>
 :root{--bg:#FFF8EC;--coral:#FF6B4A;--blue:#3B6BFF;--yellow:#FFC93C;--mint:#2ED3A0;--purple:#8B5CF6;--ink:#1f1d2b;--card:#ffffff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-header{padding:28px 20px 18px;text-align:center;background:linear-gradient(120deg,var(--coral),var(--yellow) 35%,var(--mint) 65%,var(--blue));color:#fff}
+header{position:relative;padding:28px 20px 18px;text-align:center;background:linear-gradient(120deg,var(--coral),var(--yellow) 35%,var(--mint) 65%,var(--blue));color:#fff}
 header h1{font-family:Fredoka,Poppins,sans-serif;font-size:clamp(28px,6vw,44px);margin:0 0 6px;text-shadow:0 2px 0 rgba(0,0,0,.12)}
 header p{margin:0 auto;max-width:620px;font-size:16px}
+.lang{position:absolute;top:12px;right:12px}
+.lang select{font:inherit;font-size:14px;padding:6px 8px;border-radius:99px;border:0;background:#fff;color:var(--ink);font-weight:700}
+[dir=rtl] .lang{right:auto;left:12px}
 .layout{display:grid;grid-template-columns:260px 1fr;gap:24px;max-width:1180px;margin:0 auto;padding:20px}
 nav.menu{position:sticky;top:16px;align-self:start;background:var(--card);border-radius:18px;padding:18px;box-shadow:0 6px 0 rgba(31,29,43,.08)}
 nav.menu h2{font-family:Fredoka,Poppins,sans-serif;font-size:18px;margin:14px 0 6px;color:var(--purple)}
 nav.menu h2:first-child{margin-top:0}
 nav.menu a{display:block;padding:9px 12px;margin:3px 0;border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 nav.menu a:hover,nav.menu a:focus-visible{background:var(--yellow);outline:none}
+.side-donate{margin-top:20px;padding-top:16px;border-top:2px dashed #eee3cc}
+.side-donate p{font-size:13px;color:#5b5870;margin:0 0 10px}
+.stripe-btn{display:block;text-align:center;padding:12px 14px;border-radius:99px;background:var(--coral);color:#fff!important;font-weight:800;text-decoration:none}
+.stripe-btn:hover{background:#ff5530}
 main section{background:var(--card);border-radius:22px;padding:22px;margin-bottom:24px;scroll-margin-top:16px;box-shadow:0 6px 0 rgba(31,29,43,.08)}
 main h2{font-family:Fredoka,Poppins,sans-serif;font-size:clamp(22px,4vw,30px);margin:0 0 6px}
-main h3{font-family:Fredoka,Poppins,sans-serif;font-size:19px;margin:18px 0 8px}
+main h3{font-family:Fredoka,Poppins,sans-serif;font-size:19px;margin:6px 0 8px}
 .sub{color:#5b5870;margin:0 0 14px}
+.price{font-weight:800;font-size:16px;color:var(--coral);margin:4px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
 .card{background:#fffdf7;border:2px solid #f0e6d2;border-radius:18px;padding:12px;text-align:center}
-.cover{aspect-ratio:2/3;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;margin-bottom:10px;text-align:center;padding:10px}
-.c1{background:var(--coral)}.c2{background:var(--blue)}.c3{background:var(--mint)}.c4{background:var(--purple)}.c5{background:#f5a524}
+.card img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:12px;margin-bottom:10px;display:block}
 .card h4{margin:0 0 4px;font-size:15px}
-.card p{margin:0 0 8px;font-size:13px;color:#5b5870}
 .tag{display:inline-block;background:var(--yellow);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;margin-bottom:6px}
-.price{font-weight:800;font-size:16px;color:var(--coral)}
-.btn{display:inline-block;margin-top:6px;padding:9px 14px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;text-decoration:none;opacity:.55}
+.btn{display:inline-block;margin-top:6px;padding:9px 14px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;opacity:.55}
 .empty{border:2px dashed #d9cfb8;border-radius:18px;padding:22px;text-align:center;color:#5b5870}
 .story{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;border-top:2px dashed #eee3cc;padding-top:14px;margin-top:14px}
-.story .cover{margin:0}
+.story img{width:150px;border-radius:12px;display:block}
 .story p{margin:0 0 6px}
+.note{font-size:13px;color:#5b5870;margin-top:8px}
 form{display:grid;gap:12px;margin-top:10px}
 label{font-weight:700;font-size:14px;display:grid;gap:5px}
 input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:2px solid #e6dcc6;border-radius:12px;background:#fff;color:var(--ink);width:100%}
 input:focus,select:focus,textarea:focus{outline:3px solid var(--yellow);border-color:var(--blue)}
 textarea{min-height:110px;resize:vertical}
-.hint{font-weight:400;font-size:13px;color:#5b5870}
 .submit{padding:13px 18px;border:0;border-radius:99px;background:var(--coral);color:#fff;font-weight:800;font-size:16px;cursor:pointer;justify-self:start}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.note{font-size:13px;color:#5b5870;margin-top:8px}
 footer{text-align:center;color:#5b5870;font-size:13px;padding:10px 20px 30px}
 @media (max-width:760px){
   .layout{grid-template-columns:1fr;padding:12px}
   nav.menu{position:static;display:flex;flex-wrap:wrap;gap:6px;padding:12px}
   nav.menu h2{width:100%;margin:6px 0 0;font-size:15px}
   nav.menu a{padding:7px 10px;font-size:14px;margin:0}
+  .side-donate{width:100%;margin-top:6px;border-top:0;padding-top:0}
   .story{grid-template-columns:1fr}
-  .story .cover{max-width:180px}
+  .story img{max-width:180px}
 }
 </style>
 </head>
 <body>
 
 <header>
+  <div class="lang">
+    
+    <select id="lang-select" aria-label="Language"></select>
+  </div>
   <h1>Páginas de Descoberta</h1>
-  <p>Livros infantis de Lia Monteiro para colorir, aprender e ler em família.</p>
+  <p data-i18n="tagline">Children's books by Lia Monteiro to colour, learn and read together as a family.</p>
 </header>
 
 <div class="layout">
 
-  <nav class="menu" aria-label="Categorias">
-    <h2>Livros de colorir</h2>
-    <a href="#colorir">Colorir · a partir de 1 ano</a>
+  <nav class="menu" aria-label="Categories">
+    <h2 data-i18n="mColorHead">Colouring books</h2>
+    <a href="#colorir" data-i18n="mColor">Colouring · from age 1</a>
 
-    <h2>Histórias</h2>
-    <a href="#historia-2-6">Histórias de 2 a 6 anos</a>
-    <a href="#historia-6-12">Histórias de 6 a 12 anos</a>
-    <a href="#historia-12-17">Histórias de 12 a 17 anos</a>
+    <h2 data-i18n="mStoriesHead">Stories</h2>
+    <a href="#historia-2-6" data-i18n="mH26">Ages 2 to 6</a>
+    <a href="#historia-6-12" data-i18n="mH612">Ages 6 to 12</a>
+    <a href="#historia-12-17" data-i18n="mH1217">Ages 12 to 17</a>
 
-    <h2>Caligrafia</h2>
-    <a href="#caligrafia-2-6">Caligrafia de 2 a 6 anos</a>
-    <a href="#caligrafia-6-12">Caligrafia de 6 a 12 anos</a>
-    <a href="#caligrafia-12-17">Caligrafia de 12 a 17 anos</a>
+    <h2 data-i18n="mCalliHead">Calligraphy</h2>
+    <a href="#caligrafia-2-6" data-i18n="mC26">Ages 2 to 6</a>
+    <a href="#caligrafia-6-12" data-i18n="mC612">Ages 6 to 12</a>
+    <a href="#caligrafia-12-17" data-i18n="mC1217">Ages 12 to 17</a>
 
-    <h2>Apoio</h2>
-    <a href="#doacao">Apoiar o projeto</a>
-    <a href="#opiniao">Deixar opinião</a>
+    <h2 data-i18n="mSupportHead">Support</h2>
+    <a href="#doacao" data-i18n="mDonate">Support the project</a>
+    <a href="#opiniao" data-i18n="mOpinion">Leave an opinion</a>
+
+    <div class="side-donate">
+      <p data-i18n="donateSideText">Optional donation, paid securely through Stripe. It helps us improve the books.</p>
+      <a class="stripe-btn" href="https://buy.stripe.com/7sY9AT3qIbLh9aSdkGbo400" target="_blank" rel="noopener noreferrer" data-i18n="donateBtn">Donate with Stripe</a>
+    </div>
   </nav>
 
   <main>
 
     <section id="colorir" aria-labelledby="t-colorir">
-      <h2 id="t-colorir">Livros de colorir</h2>
-      <p class="sub">Volume I · leitura e atividades a partir de 1 ano. Cada edição: <strong class="price">US$ 5,40</strong> (ou o equivalente na sua moeda).</p>
+      <h2 id="t-colorir" data-i18n="mColorHead">Colouring books</h2>
+      <p class="sub" data-i18n="sColor">Volume I · reading and activities from age 1. Available in 9 languages.</p>
+      <p class="price" data-i18n="priceLine">Each edition: US$ 5.40 or the equivalent in your currency.</p>
       <div class="grid">
-        <article class="card"><div class="cover c1">Capa em breve</div><h4>Inglês</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
-        <article class="card"><div class="cover c2">Capa em breve</div><h4>Espanhol</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
-        <article class="card"><div class="cover c3">Capa em breve</div><h4>Francês</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
-        <article class="card"><div class="cover c4">Capa em breve</div><h4>Português</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
-        <article class="card"><div class="cover c5">Capa em breve</div><h4>Neerlandês</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
-        <article class="card"><div class="cover c1">Capa em breve</div><h4>Russo</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
-        <article class="card"><div class="cover c2">Capa em breve</div><h4>Árabe</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
-        <article class="card"><div class="cover c3">Capa em breve</div><h4>Turco</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
-        <article class="card"><div class="cover c4">Capa em breve</div><h4>Alemão</h4><span class="tag">Em breve</span><p class="price">US$ 5,40</p><span class="btn" aria-disabled="true">Em breve</span></article>
+        <article class="card"><img src="imagens/capas/01.jpg" alt="Cover, English edition" loading="lazy" width="640" height="1024"><h4>English</h4><p class="price">US$ 5.40</p><span class="btn" aria-disabled="true" data-i18n="soon">Coming soon</span></article>
+        <article class="card"><img src="imagens/capas/02.jpg" alt="Cover, Spanish edition" loading="lazy" width="640" height="1024"><h4>Español</h4><p class="price">US$ 5.40</p><span class="btn" aria-disabled="true" data-i18n="soon">Coming soon</span></article>
+        <article class="card"><img src="imagens/capas/03.jpg" alt="Cover, French edition" loading="lazy" width="640" height="1024"><h4>Français</h4><p class="price">US$ 5.40</p><span class="btn" aria-disabled="true" data-i18n="soon">Coming soon</span></article>
+        <article class="card"><img src="imagens/capas/04.jpg" alt="Cover, Portuguese edition" loading="lazy" width="640" height="1024"><h4>Português</h4><p class="price">US$ 5.40</p><span class="btn" aria-disabled="true" data-i18n="soon">Coming soon</span></article>
+        <article class="card"><img src="imagens/capas/05.jpg" alt="Cover, Dutch edition" loading="lazy" width="640" height="1024"><h4>Nederlands</h4><p class="price">US$ 5.40</p><span class="btn" aria-disabled="true" data-i18n="soon">Coming soon</span></article>
+        <article class="card"><img src="imagens/capas/06.jpg" alt="Cover, Russian edition" loading="lazy" width="640" height="1024"><h4>Русский</h4><p class="price">US$ 5.40</p><span class="btn" aria-disabled="true" data-i18n="soon">Coming soon</span></article>
+        <article class="card"><img src="imagens/capas/07.jpg" alt="Cover, Arabic edition" loading="lazy" width="640" height="1024"><h4>العربية</h4><p class="price">US$ 5.40</p><span class="btn" aria-disabled="true" data-i18n="soon">Coming soon</span></article>
+        <article class="card"><img src="imagens/capas/08.jpg" alt="Cover, Turkish edition" loading="lazy" width="640" height="1024"><h4>Türkçe</h4><p class="price">US$ 5.40</p><span class="btn" aria-disabled="true" data-i18n="soon">Coming soon</span></article>
+        <article class="card"><img src="imagens/capas/09.jpg" alt="Cover, German edition" loading="lazy" width="640" height="1024"><h4>Deutsch</h4><p class="price">US$ 5.40</p><span class="btn" aria-disabled="true" data-i18n="soon">Coming soon</span></article>
       </div>
     </section>
 
     <section id="historia-2-6" aria-labelledby="t-h26">
-      <h2 id="t-h26">Histórias de 2 a 6 anos</h2>
-      <p class="sub">Maryam e o Pai: uma menina e o pai descobrem o cotidiano de Abu Dhabi. Edições bilíngues em árabe e inglês.</p>
+      <h2 id="t-h26" data-i18n="mH26">Ages 2 to 6</h2>
+      <p class="sub" data-i18n="mStoriesHead">Stories</p>
       <article class="story">
-        <div class="cover c1">Capa em breve</div>
+        <img src="imagens/capas/10.jpg" alt="Cover, Maryam and Dad, Volume I" loading="lazy" width="640" height="1024">
         <div>
-          <span class="tag">Bilíngue · árabe e inglês</span>
+          <span class="tag" data-i18n="bilingual">Bilingual · Arabic and English</span>
           <h3>Volume I · Meu Amigo que Trabalha no Mar</h3>
-          <p>Maryam descobre o trabalho do pai e aprende, com leveza, como é um dia no mar.</p>
-          <p class="note">Leitura a partir de 5 anos.</p>
-          <span class="btn" aria-disabled="true">Em breve</span>
+          <p data-i18n="sMaryam1">Maryam discovers her dad's work and learns, gently, what a day at sea is like.</p>
+          <p class="note" data-i18n="readAge5">Reading from age 5</p>
+          <span class="btn" aria-disabled="true" data-i18n="soon">Coming soon</span>
         </div>
       </article>
       <article class="story">
-        <div class="cover c2">Capa em breve</div>
+        <img src="imagens/capas/11.jpg" alt="Cover, Maryam and Dad, Volume II" loading="lazy" width="640" height="1024">
         <div>
-          <span class="tag">Bilíngue · árabe e inglês</span>
+          <span class="tag" data-i18n="bilingual">Bilingual · Arabic and English</span>
           <h3>Volume II · O Pequeno Caderno de Maryam</h3>
-          <p>Maryam guarda as suas descobertas num caderno e partilha-as com o pai.</p>
-          <p class="note">Leitura a partir de 5 anos.</p>
-          <span class="btn" aria-disabled="true">Em breve</span>
+          <p data-i18n="sMaryam2">Maryam keeps her discoveries in a notebook and shares them with her dad.</p>
+          <p class="note" data-i18n="readAge5">Reading from age 5</p>
+          <span class="btn" aria-disabled="true" data-i18n="soon">Coming soon</span>
         </div>
       </article>
     </section>
 
     <section id="historia-6-12" aria-labelledby="t-h612">
-      <h2 id="t-h612">Histórias de 6 a 12 anos</h2>
-      <div class="empty">Em breve novas histórias para esta idade.</div>
+      <h2 id="t-h612" data-i18n="mH612">Ages 6 to 12</h2>
+      <div class="empty" data-i18n="emptyStories">New stories for this age are coming soon.</div>
     </section>
 
     <section id="historia-12-17" aria-labelledby="t-h1217">
-      <h2 id="t-h1217">Histórias de 12 a 17 anos</h2>
-      <div class="empty">Em breve novas histórias para esta idade.</div>
+      <h2 id="t-h1217" data-i18n="mH1217">Ages 12 to 17</h2>
+      <div class="empty" data-i18n="emptyStories">New stories for this age are coming soon.</div>
     </section>
 
     <section id="caligrafia-2-6" aria-labelledby="t-c26">
-      <h2 id="t-c26">Caligrafia de 2 a 6 anos</h2>
-      <div class="empty">Em breve: traçados, letras e primeiras palavras.</div>
+      <h2 id="t-c26" data-i18n="mC26">Ages 2 to 6</h2>
+      <div class="empty" data-i18n="emptyCalli">Coming soon: tracing, letters and first words.</div>
     </section>
 
     <section id="caligrafia-6-12" aria-labelledby="t-c612">
-      <h2 id="t-c612">Caligrafia de 6 a 12 anos</h2>
-      <div class="empty">Em breve.</div>
+      <h2 id="t-c612" data-i18n="mC612">Ages 6 to 12</h2>
+      <div class="empty" data-i18n="emptyGeneric">Coming soon.</div>
     </section>
 
     <section id="caligrafia-12-17" aria-labelledby="t-c1217">
-      <h2 id="t-c1217">Caligrafia de 12 a 17 anos</h2>
-      <div class="empty">Em breve.</div>
+      <h2 id="t-c1217" data-i18n="mC1217">Ages 12 to 17</h2>
+      <div class="empty" data-i18n="emptyGeneric">Coming soon.</div>
     </section>
 
     <section id="doacao" aria-labelledby="t-doacao">
-      <h2 id="t-doacao">Apoiar o projeto</h2>
-      <p class="sub">Qualquer valor ajuda a melhorar as Páginas de Descoberta. A doação é opcional e não é cobrada aqui: o pedido chega por e-mail e combinamos a forma de pagamento.</p>
+      <h2 id="t-doacao" data-i18n="mDonate">Support the project</h2>
+      <p class="sub" data-i18n="sDonate">Any amount helps us improve Páginas de Descoberta. Donating is optional: use the Stripe button or send us a note below.</p>
       <form action="https://formsubmit.co/CONFIRMAR_EMAIL_AQUI" method="POST" autocomplete="off">
-        <input type="hidden" name="_subject" value="Doação · Páginas de Descoberta">
+        <input type="hidden" name="_subject" value="Donation note · Páginas de Descoberta">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://destakalex.github.io/agenciamark/paginas-descoberta.html#doacao">
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label>Nome (opcional)
+        <label><span data-i18n="lName">Name (optional)</span>
           <input type="text" name="nome" maxlength="80">
         </label>
-        <label>E-mail para resposta
+        <label><span data-i18n="lEmail">Email for reply</span>
           <input type="email" name="email" required maxlength="120">
         </label>
-        <label>Valor da doação (US$)
+        <label><span data-i18n="lAmount">Donation amount (US$)</span>
           <input type="number" name="valor_doacao" min="1" max="500" step="0.5" inputmode="decimal">
         </label>
-        <label>Mensagem (opcional)
+        <label><span data-i18n="lMsg">Message (optional)</span>
           <textarea name="mensagem_doacao" maxlength="500"></textarea>
         </label>
-        <button class="submit" type="submit">Enviar doação</button>
+        <button class="submit" type="submit" data-i18n="sendDonate">Send</button>
       </form>
     </section>
 
     <section id="opiniao" aria-labelledby="t-opiniao">
-      <h2 id="t-opiniao">Deixar opinião</h2>
-      <p class="sub">Diga-nos que tipo de livro gostaria de ver e que ideias tem para novas categorias.</p>
+      <h2 id="t-opiniao" data-i18n="mOpinion">Leave an opinion</h2>
+      <p class="sub" data-i18n="sOpinion">Tell us what kind of book you would like to see and what ideas you have for new categories.</p>
       <form action="https://formsubmit.co/CONFIRMAR_EMAIL_AQUI" method="POST" autocomplete="off">
-        <input type="hidden" name="_subject" value="Opinião · Páginas de Descoberta">
+        <input type="hidden" name="_subject" value="Opinion · Páginas de Descoberta">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://destakalex.github.io/agenciamark/paginas-descoberta.html#opiniao">
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label>Tipo de livro
+        <label><span data-i18n="lBookType">Book type</span>
           <select name="tipo_livro" required>
-            <option value="">Escolha uma opção</option>
-            <option>Livro de colorir</option>
-            <option>História</option>
-            <option>Caligrafia</option>
-            <option>Outro</option>
+            <option value="" data-i18n="optChoose">Choose an option</option>
+            <option data-i18n="optColor">Colouring book</option>
+            <option data-i18n="optStory">Story</option>
+            <option data-i18n="optCalli">Calligraphy</option>
+            <option data-i18n="optOther">Other</option>
           </select>
         </label>
-        <label>Ideias ou categoria
-          <textarea name="ideias_categoria" maxlength="600" placeholder="Ex.: histórias sobre a natureza para 6 a 12 anos"></textarea>
+        <label><span data-i18n="lIdeas">Ideas or category</span>
+          <textarea name="ideias_categoria" maxlength="600" data-i18n-ph="phIdeas" placeholder="E.g. nature stories for ages 6 to 12"></textarea>
         </label>
-        <label>Opinião
+        <label><span data-i18n="lOpinion">Opinion</span>
           <textarea name="opiniao" required maxlength="800"></textarea>
         </label>
-        <label>E-mail (opcional, só se quiser resposta)
+        <label><span data-i18n="lEmailOpt">Email (optional, only if you want a reply)</span>
           <input type="email" name="email" maxlength="120">
         </label>
-        <button class="submit" type="submit">Enviar opinião</button>
+        <button class="submit" type="submit" data-i18n="sendOpinion">Send opinion</button>
       </form>
-      <p class="note">Não envie dados bancários, cartões nem palavras-passe neste formulário.</p>
+      <p class="note" data-i18n="noteSafe">Do not send bank details, card numbers or passwords in these forms.</p>
     </section>
 
   </main>
 </div>
 
-<footer>© Páginas de Descoberta · Lia Monteiro</footer>
+<footer data-i18n="footer">© Páginas de Descoberta · Lia Monteiro</footer>
 
+<script src="js/lang.js" defer></script>
 </body>
 </html>
