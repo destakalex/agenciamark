@@ -1,0 +1,59 @@
+{
+  "atualizado": "08/12/2026",
+  "noticias": [
+    {
+      "title": "Conhecer as novidades da OpenAI",
+      "summary": "Consulta anúncios e atualizações oficiais.",
+      "source": "OpenAI",
+      "link": "https://openai.com/news/",
+      "theme": "IA",
+      "date": null,
+      "example": true
+    },
+    {
+      "title": "IA na investigação e no quotidiano",
+      "summary": "Explora a cobertura de inteligência artificial.",
+      "source": "MIT Technology Review",
+      "link": "https://www.technologyreview.com/topic/artificial-intelligence/",
+      "theme": "IA",
+      "date": null,
+      "example": true
+    },
+    {
+      "title": "Ferramentas e plataformas de IA",
+      "summary": "Acompanha a evolução das aplicações digitais.",
+      "source": "The Verge",
+      "link": "https://www.theverge.com/ai-artificial-intelligence",
+      "theme": "Ferramentas",
+      "date": null,
+      "example": true
+    },
+    {
+      "title": "Novos negócios em inteligência artificial",
+      "summary": "Consulta a cobertura de empresas e tecnologia.",
+      "source": "TechCrunch",
+      "link": "https://techcrunch.com/category/artificial-intelligence/",
+      "theme": "Negócios",
+      "date": null,
+      "example": true
+    },
+    {
+      "title": "Recursos de IA para criação",
+      "summary": "Explora os anúncios e recursos da Google.",
+      "source": "Google AI",
+      "link": "https://blog.google/technology/ai/",
+      "theme": "Criadores",
+      "date": null,
+      "example": true
+    },
+    {
+      "title": "Edição de áudio para criadores",
+      "summary": "Conhece uma ferramenta de edição de áudio gratuita.",
+      "source": "Audacity",
+      "link": "https://www.audacityteam.org/",
+      "theme": "Ferramentas",
+      "date": null,
+      "example": true
+    }
+  ]
+}
