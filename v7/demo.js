@@ -122,17 +122,14 @@ const campaignPurpose = document.querySelector('#campaign-purpose');
 const campaignStatus = document.querySelector('#campaign-status');
 const campaignToggle = document.querySelector('#campaign-toggle');
 const campaignDots = Array.from(document.querySelectorAll('[data-campaign]'));
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let currentCampaign = 0;
-let autoplay = !reducedMotion.matches;
-let carouselVisible = false;
-let photoHovered = false;
+let autoplay = true;
 let campaignTimer;
 let touchStart;
 
 function scheduleCampaign() {
   window.clearTimeout(campaignTimer);
-  if (autoplay && carouselVisible && !photoHovered && !document.hidden) {
+  if (autoplay) {
     campaignTimer = window.setTimeout(() => showCampaign(currentCampaign + 1), 1500);
   }
 }
@@ -162,8 +159,8 @@ function showCampaign(index, manual = false) {
   upcoming.src = 'assets/' + campaigns[(currentCampaign + 1) % campaigns.length].image;
   if (manual) {
     campaignStatus.textContent = campaign.business + '. ' + campaign.title + ' ' + campaign.accent;
-    setAutoplay(false);
-  } else scheduleCampaign();
+  }
+  scheduleCampaign();
 }
 
 campaignDots.forEach(dot => {
@@ -175,18 +172,6 @@ carousel.addEventListener('keydown', event => {
   event.preventDefault();
   showCampaign(currentCampaign + (event.key === 'ArrowRight' ? 1 : -1), true);
   if (campaignDots.includes(event.target)) campaignDots[currentCampaign].focus();
-});
-photo.addEventListener('pointerenter', event => {
-  if (event.pointerType === 'mouse') {
-    photoHovered = true;
-    scheduleCampaign();
-  }
-});
-photo.addEventListener('pointerleave', event => {
-  if (event.pointerType === 'mouse') {
-    photoHovered = false;
-    scheduleCampaign();
-  }
 });
 photo.addEventListener('pointerdown', event => {
   if (event.pointerType === 'touch' && event.isPrimary) {
@@ -203,14 +188,6 @@ photo.addEventListener('pointerup', event => {
   }
 });
 photo.addEventListener('pointercancel', () => { touchStart = undefined; });
-document.addEventListener('visibilitychange', scheduleCampaign);
-reducedMotion.addEventListener('change', event => {
-  if (event.matches) setAutoplay(false);
-});
-new IntersectionObserver(entries => {
-  carouselVisible = entries[0].isIntersecting;
-  scheduleCampaign();
-}, { threshold: 0.35 }).observe(photo);
 document.querySelector('#campaign-controls').hidden = false;
 setAutoplay(autoplay);
 const nextCampaignImage = new Image();
